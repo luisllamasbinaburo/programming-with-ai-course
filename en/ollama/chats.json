@@ -1,0 +1,56 @@
+{
+  "vague": [
+    {
+      "role": "user",
+      "content": "Calculate a cart line total. Give only the Python function."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\ndef calculate_cart_line_total(cart_items):\n    \"\"\"\n    Calculate the total cost of a cart line, which is the sum of the prices of all items in the cart.\n    \n    Parameters:\n    cart_items (list of dict): A list of dictionaries, where each dictionary represents an item in the cart with keys 'name' and 'price'.\n    \n    Returns:\n    float: The total cost of the cart line.\n    \"\"\"\n    total_cost = sum(item['price'] for item in cart_items)\n    return total_cost\n```"
+    },
+    {
+      "role": "user",
+      "content": "The price is 110 cents and there are three items. Return integer cents. Give only the corrected function."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\ndef calculate_cart_line_total(cart_items):\n    \"\"\"\n    Calculate the total cost of a cart line, which is the sum of the prices of all items in the cart.\n    \n    Parameters:\n    cart_items (list of dict): A list of dictionaries, where each dictionary represents an item in the cart with keys 'name' and 'price'.\n    \n    Returns:\n    int: The total cost of the cart line.\n    \"\"\"\n    total_cost = sum(item['price'] for item in cart_items)\n    return int(total_cost * 100)\n```"
+    }
+  ],
+  "exact": [
+    {
+      "role": "user",
+      "content": "In Python, write only a function total(price, quantity). Price is already in integer cents. total(110, 3) must return 330. Do not convert to euros."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\ndef total(price, quantity):\n    return price * quantity\n```"
+    },
+    {
+      "role": "user",
+      "content": "What does total(110, 0) return? Answer with one number."
+    },
+    {
+      "role": "assistant",
+      "content": "330"
+    }
+  ],
+  "room": [
+    {
+      "role": "user",
+      "content": "Why do I get 23 when I add 2 and 3? Answer in two sentences."
+    },
+    {
+      "role": "assistant",
+      "content": "You get 23 because 2 + 3 equals 5."
+    },
+    {
+      "role": "user",
+      "content": "I want a room number. Floor 2, door 3. What should the program return? Answer in one sentence."
+    },
+    {
+      "role": "assistant",
+      "content": "The program should return \"Room 2, Door 3\"."
+    }
+  ]
+}

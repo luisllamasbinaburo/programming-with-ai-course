@@ -1,0 +1,56 @@
+{
+  "vague": [
+    {
+      "role": "user",
+      "content": "Calcula el total de una línea de carrito. Dame solo la función en Python."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\ndef calculate_total(cart):\n    \"\"\"\n    Calcula el total de una línea de carrito.\n\n    Args:\n    cart (list): Una lista de diccionarios, donde cada diccionario representa un producto en el carrito.\n\n    Returns:\n    int: El total de la línea de carrito.\n    \"\"\"\n    total = 0\n    for product in cart:\n        total += product['price'] * product['quantity']\n    return total\n```"
+    },
+    {
+      "role": "user",
+      "content": "El precio es 110 céntimos y son tres unidades. Devuelve céntimos enteros. Dame solo la función corregida."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\ndef calculate_total(cart):\n    \"\"\"\n    Calcula el total de una línea de carrito.\n\n    Args:\n    cart (list): Una lista de diccionarios, donde cada diccionario representa un producto en el carrito.\n\n    Returns:\n    int: El total de la línea de carrito.\n    \"\"\"\n    total = 0\n    for product in cart:\n        total += product['price'] * product['quantity']\n    return int(total)\n```"
+    }
+  ],
+  "exact": [
+    {
+      "role": "user",
+      "content": "En Python, escribe solo una función total(precio, cantidad). El precio ya está en céntimos enteros. total(110, 3) debe devolver 330. No conviertas a euros."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\ndef total(precio, cantidad):\n    return precio * cantidad\n```"
+    },
+    {
+      "role": "user",
+      "content": "¿Qué devuelve total(110, 0)? Responde con un número."
+    },
+    {
+      "role": "assistant",
+      "content": "0"
+    }
+  ],
+  "room": [
+    {
+      "role": "user",
+      "content": "¿Por qué al sumar 2 y 3 me sale 23? Responde en español en dos frases."
+    },
+    {
+      "role": "assistant",
+      "content": "Al sumar 2 y 3, me sale 5."
+    },
+    {
+      "role": "user",
+      "content": "Quiero el número de la habitación. Planta 2, puerta 3. ¿Qué debe devolver el programa? Responde en una frase."
+    },
+    {
+      "role": "assistant",
+      "content": "El programa debe devolver 5."
+    }
+  ]
+}
